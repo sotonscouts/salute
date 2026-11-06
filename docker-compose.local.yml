@@ -1,5 +1,4 @@
 services:
   app:
-    ports: 
+    ports:
     - 8000:8000
-

@@ -17,4 +17,4 @@ services:
       retries: 10
 
 volumes:
-  postgres_salute_data_dev: 
+  postgres_salute_data_dev:

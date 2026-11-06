@@ -8,10 +8,10 @@ SETTINGS_MODULE ?= salute.settings.dev
 all: type test format lint
 fix: lint-fix format
 
-lint: 
+lint:
 	$(CMD) ruff check $(PYMODULE)
 
-lint-fix: 
+lint-fix:
 	$(CMD) ruff check --fix $(PYMODULE)
 
 check:
@@ -26,7 +26,7 @@ format:
 format-check:
 	$(CMD) ruff format --check $(PYMODULE)
 
-type: 
+type:
 	$(CMD) mypy $(PYMODULE)
 
 test: | $(PYMODULE)
