@@ -208,6 +208,22 @@ class MembershipAPIClient:
         self._set_cache_data(cache_key, data.model_dump(mode="json", by_alias=True))
         return data
 
+    def fetch_person_detail_raw(self, *, person_id: UUID) -> dict[str, Any]:
+        payload = {"type": "contact", "contactId": str(person_id)}
+        resp = self.session.request("POST", self.base_url + "GetContactDetailAsync", json=payload)
+        resp.raise_for_status()
+        return resp.json()
+
+    def get_person_detail_raw(self, *, person_id: UUID) -> dict[str, Any]:
+        """Unvalidated person detail payload, for one-off exports of fields we don't store."""
+        cache_key = f"get_person_detail_raw__{person_id}"
+        if cached_data := self._get_cache_data(cache_key):
+            return cached_data
+
+        data = self.fetch_person_detail_raw(person_id=person_id)
+        self._set_cache_data(cache_key, data)
+        return data
+
     def fetch_unit_accreditation_listing_page(
         self,
         *,
