@@ -42,7 +42,7 @@ class MailGroupConfig(BaseModel):
     Filters for a mail group configuration to get members based on roles.
     """
 
-    role_type_id: UUID | None = None
+    role_type_id: UUID | list[UUID] | None = None
     team_type_id: UUID | None = None
     permit_activity_group_id: UUID | None = None
     include_sub_teams: bool = False
@@ -75,7 +75,10 @@ class MailGroupConfig(BaseModel):
         roles = Role.objects.filter(team__in=teams)
 
         if self.role_type_id is not None:
-            roles = roles.filter(role_type_id=self.role_type_id)
+            if isinstance(self.role_type_id, list):
+                roles = roles.filter(role_type_id__in=self.role_type_id)
+            else:
+                roles = roles.filter(role_type_id=self.role_type_id)
 
         return roles
 

@@ -19,6 +19,7 @@ ROLES = {
     "group_lead": "Group Lead Volunteer",
     "treasurer": "Treasurer",
     "team_leader": "Team Leader",
+    "team_member": "Team Member",
     "youth_lead": "Youth Lead",
 }
 
@@ -251,7 +252,7 @@ class MailingGroupUpdater:
             network_lead_mailing_group, _ = SystemMailingGroup.objects.update_or_create(
                 composite_key=f"district_network_lead_{network_section.tsa_id}",
                 defaults={
-                    "name": network_section.mailing_slug.lower(),
+                    "name": f"{network_section.mailing_slug.lower()}-lead",
                     "display_name": network_section.display_name,
                     "short_name": network_section.display_name,
                     "can_receive_external_email": True,
@@ -260,12 +261,34 @@ class MailingGroupUpdater:
                         "role_type_id": str(RoleType.objects.get(name=ROLES["team_leader"]).id),
                         "units": [{"type": "section", "unit_id": str(network_section.id)}],
                     },
+                    # Network units fall back to the network team, but should not always include them.
+                    "fallback_group_composite_key": f"district_network_team_{network_section.tsa_id}",
+                    "always_include_fallback_group": False,
+                },
+            )
+            network_lead_mailing_group.teams.set([network_section.teams.get()])
+
+            network_team_mailing_group, _ = SystemMailingGroup.objects.update_or_create(
+                composite_key=f"district_network_team_{network_section.tsa_id}",
+                defaults={
+                    "name": f"{network_section.mailing_slug.lower()}",
+                    "display_name": f"{network_section.display_name} Team",
+                    "short_name": f"{network_section.display_name} Team",
+                    "can_receive_external_email": True,
+                    "can_members_send_as": True,
+                    "config": {
+                        "role_type_id": [
+                            str(RoleType.objects.get(name=ROLES["team_leader"]).id),
+                            str(RoleType.objects.get(name=ROLES["team_member"]).id),
+                        ],
+                        "units": [{"type": "section", "unit_id": str(network_section.id)}],
+                    },
                     # Network units fall back to the 14-24 team lead, but should not always include them.
                     "fallback_group_composite_key": f"district_team_{self.fourteento24_team_type.id}__lead",
                     "always_include_fallback_group": False,
                 },
             )
-            network_lead_mailing_group.teams.set([network_section.teams.get()])
+            network_team_mailing_group.teams.set([network_section.teams.get()])
 
     def update_group_top_level_roles(self, group: Group) -> None:
         leadership_team = Team.objects.filter(group=group, team_type=self.leadership_team_type).first()
