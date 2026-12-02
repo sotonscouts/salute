@@ -1066,14 +1066,14 @@ winloop = ["winloop (>=0.2.2) ; platform_python_implementation == \"CPython\" an
 
 [[package]]
 name = "graphql-core"
-version = "3.3.2"
-description = "GraphQL-core is a Python port of GraphQL.js, the JavaScript reference implementation for GraphQL."
+version = "3.2.13"
+description = "GraphQL implementation for Python, a port of GraphQL.js, the JavaScript reference implementation for GraphQL."
 optional = false
-python-versions = ">=3.10"
+python-versions = "<4,>=3.7"
 groups = ["main"]
 files = [
-    {file = "graphql_core-3.3.2-py3-none-any.whl", hash = "sha256:d83f49ee18d2db89fb575dab6ffefa8aa1bf5f60dff8a6781db6f63420041348"},
-    {file = "graphql_core-3.3.2.tar.gz", hash = "sha256:15d6eee7d4364fbc202833bc6bd0d504004d8ae7c0aaf620fa884d8e437622f2"},
+    {file = "graphql_core-3.2.13-py3-none-any.whl", hash = "sha256:b0eb04f2c31556b2310a77c8fb53c74e8b56570f8fea594d89c6ef7827dbb497"},
+    {file = "graphql_core-3.2.13.tar.gz", hash = "sha256:bb81dd266d4ab7b591bd976f1b23639d97776cb9ac1a896b4a93c271e11ed618"},
 ]
 
 [[package]]
@@ -2483,14 +2483,14 @@ doc = ["furo", "sphinx"]
 
 [[package]]
 name = "strawberry-graphql"
-version = "0.315.7"
+version = "0.315.6"
 description = "A library for creating GraphQL APIs"
 optional = false
 python-versions = "<4.0,>=3.10"
 groups = ["main"]
 files = [
-    {file = "strawberry_graphql-0.315.7-py3-none-any.whl", hash = "sha256:859c21b06c328357d935f5b735601e9f06342967033c9f1afe1db968aeabff24"},
-    {file = "strawberry_graphql-0.315.7.tar.gz", hash = "sha256:cce4c30b22686d4420eef1da640c8644d03478489181da505acf93a48bb4a629"},
+    {file = "strawberry_graphql-0.315.6-py3-none-any.whl", hash = "sha256:4a469df50a043e61620e19d130dffd92d2855e6a874de47ce93adad9ed6b2d09"},
+    {file = "strawberry_graphql-0.315.6.tar.gz", hash = "sha256:ed05cb77c13783a6558be081158228170541cebed1a90e80541a23c138dc6fcd"},
 ]
 
 [package.dependencies]
@@ -2834,4 +2834,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.12"
-content-hash = "e5f113f527258b01caf6e55a654a7c3683a5d287c0b8cd89ad64ac24d786961a"
+content-hash = "8dce82b041dcf50b066c6573988ad856e2380fc022e66bb6875c4e96b8402b7c"
