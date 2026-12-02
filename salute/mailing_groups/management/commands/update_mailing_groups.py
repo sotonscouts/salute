@@ -253,8 +253,8 @@ class MailingGroupUpdater:
                 composite_key=f"district_network_lead_{network_section.tsa_id}",
                 defaults={
                     "name": f"{network_section.mailing_slug.lower()}-lead",
-                    "display_name": network_section.display_name,
-                    "short_name": network_section.display_name,
+                    "display_name": f"{network_section.display_name} Lead",
+                    "short_name": f"{network_section.display_name} Lead",
                     "can_receive_external_email": True,
                     "can_members_send_as": True,
                     "config": {
